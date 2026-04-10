@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triangle Validator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            width: 400px;
+            text-align: center;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        #checkBtn { background-color: #007bff; color: white; }
+        #checkBtn:hover { background-color: #0056b3; }
+        #resetBtn { background-color: #6c757d; color: white; }
+        #resetBtn:hover { background-color: #5a6268; }
+        
+        /* Result Heading */
+        #t3 {
+            margin-top: 25px;
+            font-size: 20px;
+            color: #333;
+            min-height: 1.2em;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Triangle Checker</h2>
+    
+    <div class="input-group">
+        <label>Side A:</label>
+        <input type="number" id="sideA" placeholder="Enter length of side A">
+    </div>
+    
+    <div class="input-group">
+        <label>Side B:</label>
+        <input type="number" id="sideB" placeholder="Enter length of side B">
+    </div>
+    
+    <div class="input-group">
+        <label>Side C:</label>
+        <input type="number" id="sideC" placeholder="Enter length of side C">
+    </div>
+
+    <div class="btn-container">
+        <button id="checkBtn" onclick="checkTriangle()">Check Triangle</button>
+        <button id="resetBtn" onclick="resetForm()">Reset</button>
+    </div>
+
+    <!-- Result output target -->
+    <h1 id="t3"></h1>
+</div>
+
+<script>
+    function checkTriangle() {
+        // Get values from inputs
+        const valA = document.getElementById('sideA').value;
+        const valB = document.getElementById('sideB').value;
+        const valC = document.getElementById('sideC').value;
+        const resultDisplay = document.getElementById('t3');
+
+        // 1. Validate that all inputs are provided
+        if (valA === "" || valB === "" || valC === "") {
+            resultDisplay.innerHTML = "<span style='color: red;'>Error: Please fill in all three sides.</span>";
+            return;
+        }
+
+        // Convert to numbers
+        const a = parseFloat(valA);
+        const b = parseFloat(valB);
+        const c = parseFloat(valC);
+
+        // 2. Validate that they are valid positive numbers
+        if (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0 || b <= 0 || c <= 0) {
+            resultDisplay.innerHTML = "<span style='color: red;'>Error: Please enter valid positive numbers.</span>";
+            return;
+        }
+
+        // 3. Verify Triangle Inequality Theorem
+        // Sum of any two sides must be greater than the third side
+        if ((a + b > c) && (a + c > b) && (b + c > a)) {
+            
+            // Calculate Perimeter
+            const perimeter = a + b + c;
+            
+            // Determine Triangle Type
+            let type = "";
+            if (a === b && b === c) {
+                type = "Equilateral";
+            } else if (a === b || b === c || a === c) {
+                type = "Isosceles";
+            } else {
+                type = "Scalene";
+            }
+
+            // Display success message
+            resultDisplay.innerHTML = `Type: ${type} <br> Perimeter: ${perimeter}`;
+            resultDisplay.style.color = "green";
+
+        } else {
+            // Display error if it fails inequality theorem
+            resultDisplay.innerHTML = "<span style='color: red;'>Error: These sides do not form a valid triangle!</span>";
+        }
+    }
+
+    function resetForm() {
+        // Clear inputs
+        document.getElementById('sideA').value = "";
+        document.getElementById('sideB').value = "";
+        document.getElementById('sideC').value = "";
+        // Clear result display
+        document.getElementById('t3').innerHTML = "";
+    }
+</script>
+
+</body>
+</html>
